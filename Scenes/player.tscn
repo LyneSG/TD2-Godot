@@ -1,7 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://da4rfbwbralbb"]
 
+[ext_resource type="Script" uid="uid://c5ll8dcjjbf22" path="res://Scripts/player.gd" id="1_vgqql"]
+[ext_resource type="PackedScene" uid="uid://0w12xvf5gsp4" path="res://Scenes/attack_vfx.tscn" id="2_fkybt"]
 [ext_resource type="PackedScene" path="res://Scenes/kenney_character.tscn" id="2_kenney"]
-[ext_resource type="Material" path="res://Materials/M_Skin_Player.tres" id="3_skin"]
+[ext_resource type="Material" uid="uid://kt5lbfpufhn2" path="res://KennyAssets/Skins/Materials/M_HumanFemale.tres" id="3_vgqql"]
 [ext_resource type="AudioStream" path="res://Effects/Sounds/sfx_player_hurt.tres" id="6_hurt"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
@@ -31,16 +33,30 @@ states/Run/position = Vector2(620, 100)
 states/Start/position = Vector2(180, 100)
 transitions = ["Start", "Idle", SubResource("Transition_start"), "Idle", "Run", SubResource("Transition_to_run"), "Run", "Idle", SubResource("Transition_to_idle")]
 
-[node name="Player" type="CharacterBody3D" groups=["player"]]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6t5aa"]
+radius = 0.8227539
+height = 3.8080902
 
-[node name="Model" parent="." instance=ExtResource("2_kenney")]
-skin = ExtResource("3_skin")
+[node name="Player" type="CharacterBody3D" unique_id=1304251752 groups=["player"]]
+collision_layer = 2
+script = ExtResource("1_vgqql")
+attack_fx = ExtResource("2_fkybt")
 
-[node name="AnimationTree" type="AnimationTree" parent="Model"]
+[node name="Model" parent="." unique_id=272271795 instance=ExtResource("2_kenney")]
+skin = ExtResource("3_vgqql")
+
+[node name="AnimationTree" type="AnimationTree" parent="Model" unique_id=483762344]
 tree_root = SubResource("StateMachine_1")
 anim_player = NodePath("../AnimationPlayer")
 parameters/conditions/idle = true
 parameters/conditions/running = false
 
-[node name="HurtSound" type="AudioStreamPlayer" parent="."]
+[node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=1818822891]
 stream = ExtResource("6_hurt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=712540852]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9031155, 0.175)
+shape = SubResource("CapsuleShape3D_6t5aa")
+debug_color = Color(0.9735374, 0, 0.4298678, 1)
+
+[connection signal="tree_entered" from="." to="." method="_on_hitbox_body_entered"]

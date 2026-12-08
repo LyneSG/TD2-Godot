@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://0w12xvf5gsp4"]
 
-[ext_resource type="Script" path="res://Scripts/attack_vfx.gd" id="1_x4grp"]
-[ext_resource type="Texture2D" path="res://Effects/Textures/Flash.png" id="1_yhdc5"]
-[ext_resource type="Texture2D" path="res://Effects/Textures/Flare.png" id="2_xtguu"]
-[ext_resource type="Texture2D" path="res://Effects/Textures/Shockwave.png" id="3_uqkyf"]
+[ext_resource type="Script" uid="uid://u15wor0phcre" path="res://Scripts/attack_vfx.gd" id="1_x4grp"]
+[ext_resource type="Texture2D" uid="uid://coik76lmv1cjp" path="res://Effects/Textures/Flash.png" id="1_yhdc5"]
+[ext_resource type="Texture2D" uid="uid://xv547p4lgk1r" path="res://Effects/Textures/Flare.png" id="2_xtguu"]
+[ext_resource type="Texture2D" uid="uid://i16jtxcngik1" path="res://Effects/Textures/Shockwave.png" id="3_uqkyf"]
 [ext_resource type="AudioStream" path="res://Effects/Sounds/sfx_attack.tres" id="4_sound"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uqkyf"]
@@ -138,68 +138,73 @@ albedo_color = Color(1, 0.55, 0.25, 1)
 albedo_texture = ExtResource("3_uqkyf")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ring"]
-size = Vector2(2, 2)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_lwtfs"]
 radius = 1.5
 
-[node name="AttackVfx" type="Area3D"]
+[node name="AttackVfx" type="Area3D" unique_id=1259748520]
+collision_layer = 0
+collision_mask = 4
 script = ExtResource("1_x4grp")
 
-[node name="Flash" type="GPUParticles3D" parent="."]
+[node name="Flash" type="GPUParticles3D" parent="." unique_id=199246707]
 material_override = SubResource("StandardMaterial3D_uqkyf")
-one_shot = true
+emitting = false
 amount = 1
 lifetime = 0.1
+one_shot = true
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_x4grp")
 draw_pass_1 = SubResource("QuadMesh_lwtfs")
 
-[node name="Sparks" type="GPUParticles3D" parent="."]
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=1323832954]
 material_override = SubResource("StandardMaterial3D_lwtfs")
-one_shot = true
+emitting = false
 amount = 40
 lifetime = 0.5
+one_shot = true
 explosiveness = 1.0
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_4yt4n")
 draw_pass_1 = SubResource("QuadMesh_lwtfs")
 
-[node name="Flare" type="GPUParticles3D" parent="."]
+[node name="Flare" type="GPUParticles3D" parent="." unique_id=1255856269]
 material_override = SubResource("StandardMaterial3D_x4grp")
-one_shot = true
+emitting = false
 amount = 1
 lifetime = 0.2
+one_shot = true
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_83i62")
 draw_pass_1 = SubResource("QuadMesh_lwtfs")
 
-[node name="Shockwave" type="GPUParticles3D" parent="."]
+[node name="Shockwave" type="GPUParticles3D" parent="." unique_id=1332111197]
 material_override = SubResource("StandardMaterial3D_xwisn")
-one_shot = true
+emitting = false
 amount = 1
 lifetime = 0.4
+one_shot = true
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_rwmre")
 draw_pass_1 = SubResource("QuadMesh_lwtfs")
 
-[node name="Ring" type="MeshInstance3D" parent="."]
+[node name="Ring" type="MeshInstance3D" parent="." unique_id=1237254171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
-cast_shadow = 0
 material_override = SubResource("Material_ring")
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_ring")
 
-[node name="Light" type="OmniLight3D" parent="."]
+[node name="Light" type="OmniLight3D" parent="." unique_id=1417521815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 light_color = Color(1, 0.6, 0.3, 1)
 light_energy = 0.0
-omni_range = 5.0
 
-[node name="Sound" type="AudioStreamPlayer" parent="."]
+[node name="Sound" type="AudioStreamPlayer" parent="." unique_id=798193211]
 stream = ExtResource("4_sound")
 volume_db = -4.0
 autoplay = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=180842577]
 shape = SubResource("SphereShape3D_lwtfs")
 
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

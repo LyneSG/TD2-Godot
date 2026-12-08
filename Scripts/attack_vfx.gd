@@ -26,3 +26,9 @@ func _ready() -> void:
 	set_deferred("monitoring", false)
 	await get_tree().create_timer(lifetime).timeout
 	queue_free()
+
+
+
+func _on_body_entered(body: Node3D) -> void:
+	if body is Enemy:
+		body.take_damage(1) # Replace with function body.
